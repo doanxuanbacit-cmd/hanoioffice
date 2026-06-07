@@ -1,0 +1,98 @@
+/* HaNoioffice — real-photo overrides */
+
+/* Hero: replace SVG skyline with real photo */
+.hero{
+  background:
+    linear-gradient(125deg, rgba(4,16,28,.82) 0%, rgba(7,24,39,.78) 45%, rgba(13,36,56,.82) 100%),
+    url('/hanoioffice/img/hero-skyline.jpg') center/cover no-repeat;
+}
+@supports (background-image: image-set(url('x.avif') type('image/avif'))) {
+.hero{
+  background:
+    linear-gradient(125deg, rgba(4,16,28,.82) 0%, rgba(7,24,39,.78) 45%, rgba(13,36,56,.82) 100%),
+    image-set(url('/hanoioffice/img/hero-skyline.avif') type('image/avif'),url('/hanoioffice/img/hero-skyline.webp') type('image/webp'),url('/hanoioffice/img/hero-skyline.jpg') type('image/jpeg')) center/cover no-repeat;
+}
+}
+.hero-skyline{display:none}
+
+/* Service cards: real photos with subtle overlay so icon stays readable */
+.svc-img{
+  background-size:cover;
+  background-position:center;
+}
+.svc-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(160deg, rgba(7,24,39,.55), rgba(7,24,39,.25));
+  z-index:1;
+}
+.svc-img .ic{position:relative;z-index:2;width:72px;height:72px;
+  background:rgba(255,255,255,.18);border-radius:16px;padding:14px;backdrop-filter:blur(6px)}
+.svc-img.s1{background-image:url('/hanoioffice/img/svc-search.jpg');background-image:image-set(url('/hanoioffice/img/svc-search.avif') type('image/avif'),url('/hanoioffice/img/svc-search.webp') type('image/webp'),url('/hanoioffice/img/svc-search.jpg') type('image/jpeg'))}
+.svc-img.s2{background-image:url('/hanoioffice/img/svc-partner.jpg');background-image:image-set(url('/hanoioffice/img/svc-partner.avif') type('image/avif'),url('/hanoioffice/img/svc-partner.webp') type('image/webp'),url('/hanoioffice/img/svc-partner.jpg') type('image/jpeg'))}
+.svc-img.s3{background-image:url('/hanoioffice/img/svc-design.jpg');background-image:image-set(url('/hanoioffice/img/svc-design.avif') type('image/avif'),url('/hanoioffice/img/svc-design.webp') type('image/webp'),url('/hanoioffice/img/svc-design.jpg') type('image/jpeg'))}
+
+/* Location cards: rotate through building photos */
+.loc-img{background-size:cover;background-position:center}
+.loc-img .skygfx{display:none}
+.loc-grid .loc-card:nth-child(6n+1) .loc-img{background-image:url('/hanoioffice/img/bld-1.jpg');background-image:image-set(url('/hanoioffice/img/bld-1.avif') type('image/avif'),url('/hanoioffice/img/bld-1.webp') type('image/webp'),url('/hanoioffice/img/bld-1.jpg') type('image/jpeg'))}
+.loc-grid .loc-card:nth-child(6n+2) .loc-img{background-image:url('/hanoioffice/img/bld-2.jpg');background-image:image-set(url('/hanoioffice/img/bld-2.avif') type('image/avif'),url('/hanoioffice/img/bld-2.webp') type('image/webp'),url('/hanoioffice/img/bld-2.jpg') type('image/jpeg'))}
+.loc-grid .loc-card:nth-child(6n+3) .loc-img{background-image:url('/hanoioffice/img/bld-3.jpg');background-image:image-set(url('/hanoioffice/img/bld-3.avif') type('image/avif'),url('/hanoioffice/img/bld-3.webp') type('image/webp'),url('/hanoioffice/img/bld-3.jpg') type('image/jpeg'))}
+.loc-grid .loc-card:nth-child(6n+4) .loc-img{background-image:url('/hanoioffice/img/bld-4.jpg');background-image:image-set(url('/hanoioffice/img/bld-4.avif') type('image/avif'),url('/hanoioffice/img/bld-4.webp') type('image/webp'),url('/hanoioffice/img/bld-4.jpg') type('image/jpeg'))}
+.loc-grid .loc-card:nth-child(6n+5) .loc-img{background-image:url('/hanoioffice/img/bld-5.jpg');background-image:image-set(url('/hanoioffice/img/bld-5.avif') type('image/avif'),url('/hanoioffice/img/bld-5.webp') type('image/webp'),url('/hanoioffice/img/bld-5.jpg') type('image/jpeg'))}
+.loc-grid .loc-card:nth-child(6n)   .loc-img{background-image:url('/hanoioffice/img/bld-6.jpg');background-image:image-set(url('/hanoioffice/img/bld-6.avif') type('image/avif'),url('/hanoioffice/img/bld-6.webp') type('image/webp'),url('/hanoioffice/img/bld-6.jpg') type('image/jpeg'))}
+
+/* Office listing cards: rotate building photos as backdrop */
+.oc-img{background-size:cover;background-position:center}
+.oc-img .skygfx{display:none}
+.office-grid .office-card:nth-child(6n+1) .oc-img{background-image:url('/hanoioffice/img/bld-1.jpg');background-image:image-set(url('/hanoioffice/img/bld-1.avif') type('image/avif'),url('/hanoioffice/img/bld-1.webp') type('image/webp'),url('/hanoioffice/img/bld-1.jpg') type('image/jpeg'))}
+.office-grid .office-card:nth-child(6n+2) .oc-img{background-image:url('/hanoioffice/img/bld-2.jpg');background-image:image-set(url('/hanoioffice/img/bld-2.avif') type('image/avif'),url('/hanoioffice/img/bld-2.webp') type('image/webp'),url('/hanoioffice/img/bld-2.jpg') type('image/jpeg'))}
+.office-grid .office-card:nth-child(6n+3) .oc-img{background-image:url('/hanoioffice/img/bld-3.jpg');background-image:image-set(url('/hanoioffice/img/bld-3.avif') type('image/avif'),url('/hanoioffice/img/bld-3.webp') type('image/webp'),url('/hanoioffice/img/bld-3.jpg') type('image/jpeg'))}
+.office-grid .office-card:nth-child(6n+4) .oc-img{background-image:url('/hanoioffice/img/bld-4.jpg');background-image:image-set(url('/hanoioffice/img/bld-4.avif') type('image/avif'),url('/hanoioffice/img/bld-4.webp') type('image/webp'),url('/hanoioffice/img/bld-4.jpg') type('image/jpeg'))}
+.office-grid .office-card:nth-child(6n+5) .oc-img{background-image:url('/hanoioffice/img/bld-5.jpg');background-image:image-set(url('/hanoioffice/img/bld-5.avif') type('image/avif'),url('/hanoioffice/img/bld-5.webp') type('image/webp'),url('/hanoioffice/img/bld-5.jpg') type('image/jpeg'))}
+.office-grid .office-card:nth-child(6n)   .oc-img{background-image:url('/hanoioffice/img/bld-6.jpg');background-image:image-set(url('/hanoioffice/img/bld-6.avif') type('image/avif'),url('/hanoioffice/img/bld-6.webp') type('image/webp'),url('/hanoioffice/img/bld-6.jpg') type('image/jpeg'))}
+
+/* Blog cards: reuse photos */
+.blog-img{background-size:cover;background-position:center}
+.blog-grid .blog-card:nth-child(6n+1) .blog-img{background-image:url('/hanoioffice/img/svc-design.jpg');background-image:image-set(url('/hanoioffice/img/svc-design.avif') type('image/avif'),url('/hanoioffice/img/svc-design.webp') type('image/webp'),url('/hanoioffice/img/svc-design.jpg') type('image/jpeg'))}
+.blog-grid .blog-card:nth-child(6n+2) .blog-img{background-image:url('/hanoioffice/img/bld-2.jpg');background-image:image-set(url('/hanoioffice/img/bld-2.avif') type('image/avif'),url('/hanoioffice/img/bld-2.webp') type('image/webp'),url('/hanoioffice/img/bld-2.jpg') type('image/jpeg'))}
+.blog-grid .blog-card:nth-child(6n+3) .blog-img{background-image:url('/hanoioffice/img/svc-search.jpg');background-image:image-set(url('/hanoioffice/img/svc-search.avif') type('image/avif'),url('/hanoioffice/img/svc-search.webp') type('image/webp'),url('/hanoioffice/img/svc-search.jpg') type('image/jpeg'))}
+.blog-grid .blog-card:nth-child(6n+4) .blog-img{background-image:url('/hanoioffice/img/bld-4.jpg');background-image:image-set(url('/hanoioffice/img/bld-4.avif') type('image/avif'),url('/hanoioffice/img/bld-4.webp') type('image/webp'),url('/hanoioffice/img/bld-4.jpg') type('image/jpeg'))}
+.blog-grid .blog-card:nth-child(6n+5) .blog-img{background-image:url('/hanoioffice/img/svc-partner.jpg');background-image:image-set(url('/hanoioffice/img/svc-partner.avif') type('image/avif'),url('/hanoioffice/img/svc-partner.webp') type('image/webp'),url('/hanoioffice/img/svc-partner.jpg') type('image/jpeg'))}
+.blog-grid .blog-card:nth-child(6n)   .blog-img{background-image:url('/hanoioffice/img/bld-6.jpg');background-image:image-set(url('/hanoioffice/img/bld-6.avif') type('image/avif'),url('/hanoioffice/img/bld-6.webp') type('image/webp'),url('/hanoioffice/img/bld-6.jpg') type('image/jpeg'))}
+
+/* ===== QR payment modal ===== */
+.qr-overlay{position:fixed;inset:0;background:rgba(4,16,28,.6);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;z-index:2000;padding:20px}
+.qr-overlay.open{display:flex}
+.qr-box{background:#fff;border-radius:20px;padding:28px 24px;max-width:380px;width:100%;
+  text-align:center;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  animation:qrPop .2s ease}
+@keyframes qrPop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.qr-box h3{font-size:20px;font-weight:800;color:#071827;margin:0 0 6px}
+.qr-box p{font-size:13px;color:#667085;margin:0 0 14px}
+.qr-box img{width:300px;max-width:100%;height:auto;border-radius:12px;border:1px solid #eef2f6}
+.qr-info{margin-top:14px;font-size:14px;color:#111827;line-height:1.5}
+.qr-close{position:absolute;top:10px;right:14px;border:none;background:none;font-size:28px;
+  line-height:1;color:#98a2b3;cursor:pointer}
+.qr-close:hover{color:#071827}
+
+/* ===== FIX: ảnh blog bị skyline xanh chồng lên (giống loc/oc card) ===== */
+.blog-img .skygfx{display:none}
+
+/* ===== FIX: menu trên cùng tràn ngang + chống cuộn ngang ===== */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+/* Header rộng hơn phần thân (1240px) để chứa đủ menu trên màn hình lớn */
+header .container{max-width:1440px}
+/* Nav gọn lại */
+.nav{gap:16px}
+.nav-menu{gap:1px}
+.nav-menu>li>a{padding:9px 10px;font-size:14px}
+.nav-right{gap:10px}
+/* Ẩn khối hotline (giữ nút Gửi yêu cầu) khi chưa đủ rộng để tránh tràn */
+@media(max-width:1440px){ .hotline-top{display:none} }
+/* Dưới 1200px: chuyển hẳn sang nút hamburger cho gọn */
+@media(max-width:1200px){
+  .nav-menu{display:none}
+  .hamburger{display:flex}
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Chặn các tài nguyên không cần index
+Disallow: /api/
+
+Sitemap: https://hanoioffice.vn/sitemap.xml
